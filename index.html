@@ -813,7 +813,7 @@ body {
   </div>
 
   <div class="topbar-right">
-    <span class="library-count-badge">10 本のゲーム</span>
+    <span class="library-count-badge">11 本のゲーム</span>
   </div>
 </header>
 
@@ -837,9 +837,9 @@ body {
 
     <!-- Category Pills -->
     <div class="sidebar-category-filter" id="categoryPills">
-      <button class="cat-pill active" data-cat="all">すべて (10)</button>
+      <button class="cat-pill active" data-cat="all">すべて (11)</button>
       <button class="cat-pill" data-cat="rpg">RPG (1)</button>
-      <button class="cat-pill" data-cat="strategy">戦略・カード (4)</button>
+      <button class="cat-pill" data-cat="strategy">戦略・カード (5)</button>
       <button class="cat-pill" data-cat="action">3D脱出 (1)</button>
       <button class="cat-pill" data-cat="simulation">シム (2)</button>
       <button class="cat-pill" data-cat="quiz">クイズ (1)</button>
@@ -862,21 +862,21 @@ body {
         <div class="hero-tags-row" id="heroTags">
           <!-- Tags injected -->
         </div>
-        <h1 class="hero-title" id="heroTitle">Verdant Labyrinth — 翠緑の迷宮</h1>
+        <h1 class="hero-title" id="heroTitle">三國討逆伝</h1>
         <p class="hero-tagline" id="heroTagline">
-          12の職業から5人パーティを編成し、古代森林遺跡の地下10階層を踏破する一人称3Dダンジョン探索RPG。
+          後漢末、朝廷を牛耳る董卓を討つ。255人の人物と49の郡で繰り広げる三国志ターン制戦略シミュレーション。
         </p>
 
         <!-- Big Play Button & Stats Bar -->
         <div class="hero-action-bar">
-          <a class="btn-steam-play" id="heroPlayBtn" href="https://verdant-labyrinth.pages.dev/" target="_blank" rel="noopener">
+          <a class="btn-steam-play" id="heroPlayBtn" href="https://sangoku-tougyaku.pages.dev/" target="_blank" rel="noopener">
             <span>▶</span> プレイ
           </a>
 
           <div class="hero-meta-stats">
             <div class="stat-item">
               <span class="stat-label">想定プレイ時間</span>
-              <span class="stat-value" id="heroPlaytime">30〜60分+</span>
+              <span class="stat-value" id="heroPlaytime">数時間〜</span>
             </div>
             <div class="stat-item">
               <span class="stat-label">プラットフォーム</span>
@@ -902,7 +902,7 @@ body {
         <div class="detail-section-title">ゲームについて</div>
         <div class="game-about-box">
           <p id="heroFullDesc">
-            緑に覆われた古代遺跡の地下迷宮へ挑む、本格グリッド式一人称3DダンジョンRPG。戦士・守護者・僧侶・錬金術師など全12職業から5人のパーティを編成し、拠点「エルムヘイヴン」で装備を整えながら全10階層と12体のボスを踏破しよう！
+            189〜192年の4つのシナリオから曹操・袁紹・孫堅・劉備らの群雄を選び、内政・外交・人事で国を育て、六角形マスの戦場で董卓の軍に挑む本格戦略シミュレーション。人気を集めて諸侯をまとめ、220年までに董卓を討て！
           </p>
           <div class="features-list" id="heroFeaturesList">
             <!-- Features injected -->
@@ -920,7 +920,7 @@ body {
 
       <!-- All Games Collection Shelf -->
       <div>
-        <div class="detail-section-title">すべてのコレクション (10)</div>
+        <div class="detail-section-title">すべてのコレクション (11)</div>
         <div class="shelf-grid" id="shelfGrid">
           <!-- Shelf Cards injected -->
         </div>
@@ -947,6 +947,32 @@ body {
 <script>
 // --- GAME DATABASE (OGP優先 + 日本語/プレイ中スクリーンショット + 注意事項) ---
 const GAMES = [
+  {
+    id: "sangoku-tougyaku",
+    title: "三國討逆伝",
+    category: "strategy",
+    categoryLabel: "戦略シミュレーション",
+    tags: ["三国志", "戦略シミュレーション", "ターン制", "ヘクス戦闘", "内政・外交"],
+    playtime: "数時間〜",
+    platform: "ブラウザ（PC推奨）",
+    url: "https://sangoku-tougyaku.pages.dev/",
+    coverImg: "screenshots/sangoku-tougyaku.png", // OGPなしのためキャプチャ
+    notice: "初回起動時に約20MBのゲームデータダウンロード（通信量）が発生します。Wi-Fi環境等でのプレイを推奨します。画像とBGMの一部に生成AIを使用しています。",
+    screenshots: [
+      { src: "screenshots/sangoku-tougyaku.png", label: "タイトル画面" },
+      { src: "screenshots/sangoku-tougyaku-select.png", label: "群雄選択（190年・全国地図）" },
+      { src: "screenshots/sangoku-tougyaku-play.png", label: "ゲームプレイ（全国地図・月次コマンド）" }
+    ],
+    icon: "🏯",
+    summary: "後漢末、朝廷を牛耳る董卓を討つ。255人の人物と49の郡で繰り広げる三国志ターン制戦略シミュレーション。",
+    desc: "189〜192年の4つのシナリオから曹操・袁紹・孫堅・劉備らの群雄を選び、内政・外交・人事で国を育て、六角形マスの戦場で董卓の軍に挑む本格戦略シミュレーション。人気を集めて諸侯をまとめ、220年までに董卓を討て！",
+    features: [
+      "189〜192年の4シナリオ、曹操・袁紹・孫堅・劉備など群雄を選んで開始",
+      "255人の人物と49の郡。内政・外交・人事・調達など15種の月次コマンド",
+      "六角形マスの戦場で、地形・天候・風向きを読む火計や一騎打ち",
+      "人気を集めて反董卓の機運を高め、220年までに董卓を討つ"
+    ]
+  },
   {
     id: "verdant-labyrinth",
     title: "Verdant Labyrinth — 翠緑の迷宮",
