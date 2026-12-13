@@ -436,21 +436,13 @@ body {
   margin-top: 14px;
 }
 
-.hero-share-label {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--steam-text-dim);
-  margin-right: 2px;
-}
-
 .btn-share {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 700;
-  font-family: inherit;
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  padding: 0;
   color: #dfe6ec;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -459,6 +451,16 @@ body {
   cursor: pointer;
   transition: all 0.15s ease;
 }
+
+.btn-share svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.btn-share .icon-done { display: none; color: #8bd450; }
+.btn-share.copied .icon-link { display: none; }
+.btn-share.copied .icon-done { display: block; }
 
 .btn-share:hover {
   background: rgba(102, 192, 244, 0.25);
@@ -938,11 +940,19 @@ body {
 
         <!-- SNS Share Buttons (選択中のゲームを共有) -->
         <div class="hero-share-row">
-          <span class="hero-share-label">共有</span>
-          <a class="btn-share" id="shareX" href="#" target="_blank" rel="noopener">𝕏 ポスト</a>
-          <a class="btn-share" id="shareBluesky" href="#" target="_blank" rel="noopener">🦋 Bluesky</a>
-          <a class="btn-share" id="shareLine" href="#" target="_blank" rel="noopener">💬 LINE</a>
-          <button class="btn-share" id="shareCopy" type="button">🔗 リンクをコピー</button>
+          <a class="btn-share" id="shareX" href="#" target="_blank" rel="noopener" aria-label="Xでポスト" title="Xでポスト">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="btn-share" id="shareBluesky" href="#" target="_blank" rel="noopener" aria-label="Blueskyで投稿" title="Blueskyで投稿">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+          </a>
+          <a class="btn-share" id="shareLine" href="#" target="_blank" rel="noopener" aria-label="LINEで送る" title="LINEで送る">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          </a>
+          <button class="btn-share" id="shareCopy" type="button" aria-label="リンクをコピー" title="リンクをコピー">
+            <svg class="icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.100.1l3-3a5 5 0 0 0-7.100-7.100l-1.700 1.700"/><path d="M14 11a5 5 0 0 0-7.100-.1l-3 3a5 5 0 0 0 7.100 7.100l1.700-1.700"/></svg>
+            <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -1299,19 +1309,35 @@ const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
 const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
 
+// --- SHARE: HASHTAGS (# は付けずに持つ) ---
+const COMMON_HASHTAGS = ['ブラウザゲーム', 'kekoyana'];
+const GAME_HASHTAGS = {
+  'sangoku-tougyaku': ['三國討逆伝', '三国志'],
+  'verdant-labyrinth': ['VerdantLabyrinth', '3DダンジョンRPG'],
+  'cyber-ward': ['CyberWard', 'Godot'],
+  'three-kingdoms': ['三国志'],
+  'academy-tempest': ['AcademyTempest', '学園シム'],
+  'sanjuan': ['サンファン', 'ボードゲーム'],
+  'royal-rummy': ['RoyalRummy', 'トランプ'],
+  '10-min-civ': ['10MinCiv'],
+  'evolife': ['Evolife'],
+  'keko-quiz': ['けこやなクイズ'],
+  'find-ponta': ['FindPonta', 'ポンタをさがせ']
+};
+
 // --- SHARE: COPY LINK ---
 document.getElementById('shareCopy').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
   const game = GAMES.find(g => g.id === selectedGameId);
   if (!game) return;
-  const label = btn.textContent;
   try {
     await navigator.clipboard.writeText(game.url);
-    btn.textContent = '✔ コピーしました';
+    btn.classList.add('copied');
+    btn.title = 'コピーしました';
+    setTimeout(() => { btn.classList.remove('copied'); btn.title = 'リンクをコピー'; }, 1800);
   } catch {
-    btn.textContent = 'コピーできませんでした';
+    btn.title = 'コピーできませんでした';
   }
-  setTimeout(() => { btn.textContent = label; }, 1800);
 });
 
 // --- RENDER FUNCTIONS ---
@@ -1327,10 +1353,11 @@ function selectGame(gameId) {
 
   // SNS Share Links
   const shareText = `${game.title} — ${game.summary}`;
+  const tags = [...(GAME_HASHTAGS[game.id] || []), ...COMMON_HASHTAGS];
   const enc = encodeURIComponent;
-  document.getElementById('shareX').href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(game.url)}`;
-  document.getElementById('shareBluesky').href = `https://bsky.app/intent/compose?text=${enc(shareText + ' ' + game.url)}`;
-  document.getElementById('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(game.url)}&text=${enc(shareText)}`;
+  document.getElementById('shareX').href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(game.url)}&hashtags=${enc(tags.join(','))}`;
+  document.getElementById('shareBluesky').href = `https://bsky.app/intent/compose?text=${enc(shareText + ' ' + game.url + '\n' + tags.map(t => '#' + t).join(' '))}`;
+  document.getElementById('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(game.url)}&text=${enc(shareText + ' ' + tags.map(t => '#' + t).join(' '))}`;
   heroPlaytime.textContent = game.playtime;
   heroPlatform.textContent = game.platform;
   heroFullDesc.textContent = game.desc;
