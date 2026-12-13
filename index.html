@@ -428,6 +428,44 @@ body {
   transition: all 0.15s ease;
 }
 
+.hero-share-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hero-share-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--steam-text-dim);
+  margin-right: 2px;
+}
+
+.btn-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #dfe6ec;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-share:hover {
+  background: rgba(102, 192, 244, 0.25);
+  border-color: rgba(102, 192, 244, 0.6);
+  color: #ffffff;
+}
+
 .btn-steam-play:hover {
   background: linear-gradient(to right, var(--steam-green-btn-hover-start) 5%, var(--steam-green-btn-hover-end) 95%);
   color: #ffffff;
@@ -897,6 +935,15 @@ body {
             </div>
           </div>
         </div>
+
+        <!-- SNS Share Buttons (選択中のゲームを共有) -->
+        <div class="hero-share-row">
+          <span class="hero-share-label">共有</span>
+          <a class="btn-share" id="shareX" href="#" target="_blank" rel="noopener">𝕏 ポスト</a>
+          <a class="btn-share" id="shareBluesky" href="#" target="_blank" rel="noopener">🦋 Bluesky</a>
+          <a class="btn-share" id="shareLine" href="#" target="_blank" rel="noopener">💬 LINE</a>
+          <button class="btn-share" id="shareCopy" type="button">🔗 リンクをコピー</button>
+        </div>
       </div>
     </section>
 
@@ -1252,6 +1299,21 @@ const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
 const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
 
+// --- SHARE: COPY LINK ---
+document.getElementById('shareCopy').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  const game = GAMES.find(g => g.id === selectedGameId);
+  if (!game) return;
+  const label = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(game.url);
+    btn.textContent = '✔ コピーしました';
+  } catch {
+    btn.textContent = 'コピーできませんでした';
+  }
+  setTimeout(() => { btn.textContent = label; }, 1800);
+});
+
 // --- RENDER FUNCTIONS ---
 function selectGame(gameId) {
   selectedGameId = gameId;
@@ -1262,6 +1324,13 @@ function selectGame(gameId) {
   heroTitle.textContent = game.title;
   heroTagline.textContent = game.summary;
   heroPlayBtn.href = game.url;
+
+  // SNS Share Links
+  const shareText = `${game.title} — ${game.summary}`;
+  const enc = encodeURIComponent;
+  document.getElementById('shareX').href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(game.url)}`;
+  document.getElementById('shareBluesky').href = `https://bsky.app/intent/compose?text=${enc(shareText + ' ' + game.url)}`;
+  document.getElementById('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(game.url)}&text=${enc(shareText)}`;
   heroPlaytime.textContent = game.playtime;
   heroPlatform.textContent = game.platform;
   heroFullDesc.textContent = game.desc;
