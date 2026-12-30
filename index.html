@@ -1350,13 +1350,16 @@ const GAME_HASHTAGS = {
   'find-ponta': ['FindPonta', 'ポンタをさがせ']
 };
 
+// --- SHARE: 相対URL（games/...）は SNS でリンクにならないため絶対URLにする ---
+const absoluteUrl = (url) => new URL(url, location.href).href;
+
 // --- SHARE: COPY LINK ---
 document.getElementById('shareCopy').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
   const game = GAMES.find(g => g.id === selectedGameId);
   if (!game) return;
   try {
-    await navigator.clipboard.writeText(game.url);
+    await navigator.clipboard.writeText(absoluteUrl(game.url));
     btn.classList.add('copied');
     btn.title = 'コピーしました';
     setTimeout(() => { btn.classList.remove('copied'); btn.title = 'リンクをコピー'; }, 1800);
@@ -1380,9 +1383,10 @@ function selectGame(gameId) {
   const shareText = `${game.title} — ${game.summary}`;
   const tags = [...(GAME_HASHTAGS[game.id] || []), ...COMMON_HASHTAGS];
   const enc = encodeURIComponent;
-  document.getElementById('shareX').href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(game.url)}&hashtags=${enc(tags.join(','))}`;
-  document.getElementById('shareBluesky').href = `https://bsky.app/intent/compose?text=${enc(shareText + ' ' + game.url + '\n' + tags.map(t => '#' + t).join(' '))}`;
-  document.getElementById('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(game.url)}&text=${enc(shareText + ' ' + tags.map(t => '#' + t).join(' '))}`;
+  const shareUrl = absoluteUrl(game.url);
+  document.getElementById('shareX').href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(shareUrl)}&hashtags=${enc(tags.join(','))}`;
+  document.getElementById('shareBluesky').href = `https://bsky.app/intent/compose?text=${enc(shareText + ' ' + shareUrl + '\n' + tags.map(t => '#' + t).join(' '))}`;
+  document.getElementById('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(shareUrl)}&text=${enc(shareText + ' ' + tags.map(t => '#' + t).join(' '))}`;
   heroPlaytime.textContent = game.playtime;
   heroPlatform.textContent = game.platform;
   heroFullDesc.textContent = game.desc;
